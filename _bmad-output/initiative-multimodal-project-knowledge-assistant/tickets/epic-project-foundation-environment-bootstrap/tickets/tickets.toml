@@ -1,0 +1,74 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Develop and validate either app"
+description = "A developer can run and validate either scaffold from the existing repository. Pull requests report required checks for the affected package."
+verify = "Run both local quickstarts, then inspect the required CI checks on a one-app pull request."
+covers = ["E00-REQ-01", "E00-REQ-02", "E00-REQ-06", "E00-REQ-07", "E00-REQ-17"]
+invariants = ["INV-11", "INV-12"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "spike"
+title = "Verify Azure provisioning and Search identity prerequisites"
+description = "Engineering gives the owner a deployable Azure target and an environment-specific cost and identity plan for the DEV and PROD stories."
+verify = "The handoff records the selected tenant, subscription, region, permissions, service options, costs, and Search-to-enrichment identity design, with unresolved approvals identified."
+covers = []
+after = []
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "spike"
+title = "Verify protected GitHub promotion for a solo owner"
+description = "Engineering establishes whether the existing repo supports an auditable solo-owner approval path for PROD."
+verify = "The handoff contains the exact repo and approver, protection evidence, and a verified approval path or a documented gap for the owner."
+covers = []
+after = []
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Deploy one tested app to DEV"
+description = "An operator uses the Azure preflight and validated scaffolds to deploy an affected app into DEV. The workflow proves the direct Search boundary and produces the tested digest used by PROD."
+verify = "Apply the DEV Bicep parameters, merge a one-app change, and inspect OIDC, the smoke checks, the deployed digest, and the unchanged peer revision."
+covers = ["E00-REQ-03", "E00-REQ-04", "E00-REQ-05", "E00-REQ-06", "E00-REQ-07", "E00-REQ-08", "E00-REQ-09", "E00-REQ-10", "E00-REQ-13", "E00-REQ-14", "E00-REQ-17", "E00-REQ-18"]
+okrs = ["OKR-7"]
+invariants = ["INV-9", "INV-10", "INV-11", "INV-12", "INV-13", "INV-15"]
+after = [1, 2]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Promote and roll back one app in PROD"
+description = "The solo owner approves promotion of the DEV-tested digest through the verified GitHub protection path. The operator can restore the selected app's accepted revision independently."
+verify = "Promote and roll back a single app; compare exact digests, approval records, compatibility checks, and the peer revision."
+covers = ["E00-REQ-03", "E00-REQ-04", "E00-REQ-05", "E00-REQ-06", "E00-REQ-07", "E00-REQ-08", "E00-REQ-09", "E00-REQ-11", "E00-REQ-12", "E00-REQ-13", "E00-REQ-14", "E00-REQ-17", "E00-REQ-18", "E00-REQ-19"]
+okrs = ["OKR-7"]
+invariants = ["INV-9", "INV-10", "INV-11", "INV-14", "INV-15"]
+after = [3, 4]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Clear publication and hand E01 a corpus fixture"
+description = "The owner clears the rights for the intended publication. E01 receives a versioned, approved corpus input and processing fixture."
+verify = "Check the rights record and run the fixture setup using the version and access instructions given to E01."
+covers = ["E00-REQ-15", "E00-REQ-16"]
+after = []
+hitl = true
+risk = "medium"
+refine = true

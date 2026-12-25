@@ -4,7 +4,7 @@
 id = 0
 slug = "epic-project-foundation-environment-bootstrap"
 title = "Project foundation and environment bootstrap"
-description = "Create the personal GitHub repository, independent main/enrichment packages without mutual imports, two-Container-App Bicep foundation per DEV and PROD with separate ingress, direct Search-to-enrichment API identity/audience registration and denied mutual API access, Azure OIDC, per-app CI/CD, cost controls, telemetry, and smoke-test rails."
+description = "Configure the existing personal GitHub repository and Azure subscription for independent main/enrichment packages, separate DEV and PROD infrastructure, direct Search-only enrichment, Azure OIDC, per-app releases, cost controls, and smoke tests."
 covers = ["CAP-6"]
 okrs = ["OKR-7"]
 
