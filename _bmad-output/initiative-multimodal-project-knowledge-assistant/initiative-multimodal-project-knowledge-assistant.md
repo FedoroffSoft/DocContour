@@ -210,7 +210,7 @@ The release inventory records both apps as provenance without forcing paired dep
 
 ### E00: Project foundation and environment bootstrap
 
-Owns the initial technical foundation required by every product epic: the personal GitHub repository, independent main and enrichment package scaffolds without mutual imports, Bicep modules for two different Container Apps per DEV and PROD resource group, separate ingress and direct enrichment API identity/audience registration, Azure OIDC identities, independent GitHub Actions validation/build/deployment, immutable images, cost controls, telemetry defaults, and per-app smoke-test rails. E00 establishes Search-only enrichment access and denies both app identities access to the other API; E05 later hardens and operates these contracts.
+Owns the initial technical foundation required by every product epic. E00 proves the lifecycle with diagram-enrichment only: local development, required PR checks, one enrichment Container App per DEV and PROD environment, Bicep, Azure OIDC, immutable images, protected promotion and rollback, cost controls, telemetry, and Search-only fixture smoke checks. Main and reciprocal app checks are deferred beyond E00; the two-app target architecture is unchanged.
 
 Saved for this epic:
 
@@ -313,6 +313,7 @@ Saved for this epic:
 
 - Decision: 2026-12-21 Adopt the PRD Epic Map verbatim as five epics in the documented order: E01 corpus onboarding, E02 diagram understanding, E03 grounded assistant, E04 evaluation, and E05 Foundry delivery.
 - Decision: 2026-12-21 Add E00 project foundation and environment bootstrap before E01. E00 is an enabling epic and does not change the five product epics or their capability ownership.
+- Decision: 2026-12-26 Use only diagram-enrichment to scaffold the E00 development lifecycle; defer the main scaffold and two-app verification beyond E00.
 - Decision: 2026-12-21 Sequence E02 after E01, E03 after E01 and E02, E04 after E01 through E03, and E05 after E04 because each epic consumes the preceding evidence or release-gate output.
 - Decision: 2026-12-22 Adopt the final architecture spine as the cross-epic implementation contract. Resolve E02's separate-image-provider conflict in favor of its in-app FastAPI Custom Web API skill route and internal diagram-enrichment module; keep the existing epic scope and order.
 - Decision: 2026-12-22 Supersede the preceding internal-module/single-app deployment decision with architecture revision 3: two different Azure Container Apps per DEV and PROD, each independently packaged, developed, built, versioned, deployed, revised, rolled back, and scaled now. Retain the main `/api/skills/diagram/v1` Search-authenticated proxy; call configured internal HTTPS enrichment `/v1/enrich` with managed-identity Entra audience authentication and allowlisted main principal; enrichment uses its own vision workload identity. Preserve monorepo package independence, main boot/readiness/indexed-retrieval isolation, and per-app promotion/rollback compatibility rather than forced paired releases.
