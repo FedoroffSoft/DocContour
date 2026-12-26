@@ -1,0 +1,32 @@
+name: IaC validation
+
+on:
+  pull_request:
+    paths:
+      - 'infra/**'
+      - '.github/workflows/iac-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Bicep CLI
+        run: |
+          curl -fsSL https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64 \
+            -o "$RUNNER_TEMP/bicep"
+          chmod +x "$RUNNER_TEMP/bicep"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Lint and build
+        run: |
+          bicep lint infra/main.bicep --no-restore
+          bicep build infra/main.bicep --no-restore --stdout > /dev/null
+          bicep build-params infra/main.dev.bicepparam --no-restore --stdout > /dev/null
+          bicep build-params infra/main.prod.bicepparam --no-restore --stdout > /dev/null
