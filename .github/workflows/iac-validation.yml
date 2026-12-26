@@ -28,5 +28,5 @@ jobs:
         run: |
           bicep lint infra/main.bicep --no-restore
           bicep build infra/main.bicep --no-restore --stdout > /dev/null
-          bicep build-params infra/main.dev.bicepparam --no-restore --stdout > /dev/null
-          bicep build-params infra/main.prod.bicepparam --no-restore --stdout > /dev/null
+          bicep build-params infra/environments/dev.bicepparam --no-restore --stdout > /dev/null
+          bicep build-params infra/environments/prod.bicepparam --no-restore --stdout > /dev/null
