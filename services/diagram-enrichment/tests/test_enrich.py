@@ -1,2 +1,11 @@
-def test_empty():
-    assert True
+from fastapi.testclient import TestClient
+
+from diagram_enrichment.api import app
+
+
+def test_health_returns_ok():
+    with TestClient(app) as client:
+        response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
