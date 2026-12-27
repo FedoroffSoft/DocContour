@@ -26,7 +26,6 @@ A developer can run and validate the diagram-enrichment scaffold from the existi
 - **E00-REQ-02 — Required checks:** GitHub Actions shall validate changes affecting enrichment through isolated tests, dependency scans, and an independent image build.
 - **E00-REQ-02 — Failed PR:** IF a required check fails, THEN the protection on `main` shall prevent the pull request from merging.
 - **E00-REQ-06 — Package isolation:** Enrichment shall run without importing or using configuration from the future main app.
-- **E00-REQ-06 — Structural isolation:** CI shall check enrichment source, locks, and deployment configuration for dependencies on main.
 - **E00-REQ-07 — Offline validation:** The pull-request workflow shall lint and build Bicep changes without applying them.
 - **E00-REQ-17 — Contributor setup:** The repository shall document local commands, Azure prerequisites, contribution rules, and security reporting.
 
@@ -41,7 +40,6 @@ A developer can run and validate the diagram-enrichment scaffold from the existi
 | Case | Input | Expected result | Check |
 |---|---|---|---|
 | Independent startup | Run the enrichment package from a clean checkout and run its image | Enrichment health responds in both modes | Follow the enrichment quickstart |
-| Structural isolation | Enrichment source, dependency lock, and deployment configuration | No dependency on main | Inspect the automated boundary check |
 | PR checks | Enrichment PR with a failing test | Required enrichment checks run; failing check prevents merge | Inspect GitHub Actions and protected `main` |
 | Offline IaC | Bicep change | Lint and build run without a cloud apply | Inspect workflow output |
 | Repository setup | Clean checkout | README, license, contribution and security guidance, and `.gitignore` exist; no credentials are needed for local checks | Follow setup instructions |

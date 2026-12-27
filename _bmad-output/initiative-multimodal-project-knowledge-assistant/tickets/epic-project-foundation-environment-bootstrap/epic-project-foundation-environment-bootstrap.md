@@ -143,3 +143,4 @@ The [story breakdown](tickets/tickets.toml) separates local validation, Azure ro
 - Decision: 2026-12-25 PROD waits for the DEV-tested digest and a verified approval path. Each environment requires only its own spend approval. Corpus clearance gates public publication and E01 handoff independently of private delivery.
 - Decision: 2026-12-25 The owner approved the E00 story set and acceptance criteria. The existing deployment and corpus gates still apply.
 - Decision: 2026-12-26 Prove the E00 development lifecycle with diagram-enrichment only, from local setup through protected PROD promotion and rollback. Defer main and two-app acceptance beyond E00; retain the two-app target architecture and existing approval and corpus gates.
+- Decision: 2026-12-27 Remove structural isolation checks from E00. They may be revisited later; enrichment must still run and pass health checks without the main app.
