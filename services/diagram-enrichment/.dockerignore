@@ -3,3 +3,13 @@
 **/__pycache__/
 *.egg-info/
 tests/
+
+# Keep local configuration and credentials outside the build context.
+**/.env
+**/.env.*
+**/.azure
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+**/*.local.bicepparam
