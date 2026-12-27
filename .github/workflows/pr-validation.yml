@@ -1,0 +1,82 @@
+name: IaC validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  enrichment:
+    name: Enrichment checks
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: services/diagram-enrichment
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.10.12"
+          enable-cache: false
+
+      - name: Run enrichment tests
+        run: uv run --python 3.13 --locked --extra dev pytest -q
+
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --locked --extra dev --no-emit-project \
+            -o "$RUNNER_TEMP/enrichment-requirements.txt"
+          uvx --python 3.13 pip-audit@2.10.1 --strict --require-hashes --disable-pip \
+            -r "$RUNNER_TEMP/enrichment-requirements.txt"
+
+      - name: Build enrichment image
+        run: docker build --tag diagram-enrichment:pr .
+
+
+  bicep:
+    name: Bicep checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Bicep CLI
+        run: |
+          curl -fsSL https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64 \
+            -o "$RUNNER_TEMP/bicep"
+          chmod +x "$RUNNER_TEMP/bicep"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Lint and build
+        run: |
+          bicep lint infra/main.bicep --no-restore
+          bicep build infra/main.bicep --no-restore --stdout > /dev/null
+          bicep build-params infra/environments/dev.bicepparam --no-restore --stdout > /dev/null
+          bicep build-params infra/environments/prod.bicepparam --no-restore --stdout > /dev/null
+
+  pr-validation:
+    name: PR validation
+    needs: [enrichment, bicep]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+
+    steps:
+      - name: Require both jobs to pass
+        env:
+          ENRICHMENT_RESULT: ${{ needs.enrichment.result }}
+          BICEP_RESULT: ${{ needs.bicep.result }}
+        run: |
+          printf 'Enrichment: %s\nBicep: %s\n' "$ENRICHMENT_RESULT" "$BICEP_RESULT"
+          test "$ENRICHMENT_RESULT" = success
+          test "$BICEP_RESULT" = success
