@@ -1,0 +1,53 @@
+name: Deploy enrichment to DEV
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: doccontour-enrichment-dev
+  cancel-in-progress: false
+
+jobs:
+  verify-dev:
+    name: Verify DEV Azure access
+    if: github.repository == 'FedoroffSoft/DocContour' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: dev
+    permissions:
+      id-token: write
+
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+
+    steps:
+      - name: Sign in to Azure
+        uses: azure/login@8c334a195cbb38e46038007b304988d888bf676a
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # Check the target without creating or changing any Azure resources.
+      - name: Verify DEV target
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -n "$AZURE_SUBSCRIPTION_ID"
+          test -n "$AZURE_TENANT_ID"
+          test -n "$AZURE_LOCATION"
+          test "$AZURE_RESOURCE_GROUP" = "rg-doccontour-dev"
+
+          test "$(az account show --query id -o tsv)" = "$AZURE_SUBSCRIPTION_ID"
+          test "$(az account show --query tenantId -o tsv)" = "$AZURE_TENANT_ID"
+
+          az group show \
+            --subscription "$AZURE_SUBSCRIPTION_ID" \
+            --name "$AZURE_RESOURCE_GROUP" \
+            --query '{id:id,location:location}' \
+            --output json
